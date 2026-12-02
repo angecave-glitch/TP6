@@ -33,4 +33,26 @@ class TicketMachineTest {
 		assertEquals(10 + 20, machine.getBalance(), "La balance n'est pas correctement mise à jour");
 	}
 
+@Test
+// S3 : on n’imprime pas le ticket si le montant inséré est insuffisant
+void dontPrintIfInsufficient() {
+    //Given : Machine vide, prix 50ctm
+    //When : Insert 49ctm
+    machine.insertMoney(PRICE-1);
+    //Then : n'imprime pas de ticket
+    assertFalse(machine.printTicket(), "On a pu imprimer le ticket alors que le montant est insuffisant");
+}
+
+@Test
+	//S4 :  on imprime le ticket si le montant inséré est suffisant
+	void printIfSufficient() {
+		//Given : Machine vide, prix 50 ctm
+		//When : insert 50
+		machine.insertMoney(PRICE);
+		//Then : imprime de ticket
+		assertTrue(machine.printTicket(), "Le ticket ne s'imprime pas alors que le montant est sufisant");
+
+	}
+
+	
 }
