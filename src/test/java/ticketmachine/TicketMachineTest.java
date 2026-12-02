@@ -74,4 +74,20 @@ void dontPrintIfInsufficient() {
 		assertEquals(total+PRICE,machine.getTotal(), "Le total ne se met pas a jour");
 	}
 
+	@Test
+		// S7 : refund() rend correctement la monnaie
+	void refundReturnsCorrectAmount() {
+		machine.insertMoney(100);
+		int refundAmount = machine.refund();
+		assertEquals(100, refundAmount, "Le montant remboursé est incorrect");
+	}
+
+	@Test
+	//S8 : refund() remet la balance à zéro
+	void refundPutBalanceToZero(){
+		machine.insertMoney(PRICE);
+		machine.refund();
+		assertEquals(0,machine.getBalance());
+	}
+
 }
