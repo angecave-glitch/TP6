@@ -54,6 +54,24 @@ void dontPrintIfInsufficient() {
 
 	}
 
+@Test
+	//S5 :  Quand on imprime un ticket la balance est décrémentée du prix du ticket
+	void decreaseBalance(){
+		//Given : Machine vide, prix 50ctm
+		//When : Insert 51 and print
+		machine.insertMoney(PRICE+1);
+		machine.printTicket();
+		//Then : Reste 1 ctm
+		assertEquals(1,machine.getBalance(), "Ne decremente pas bien la balance");
+	}
+@Test
+	//S6 :  le montant collecté est mis à jour quand on imprime un ticket (pas avant)
+	void updateTotalMontant(){
+		int total=machine.getTotal();
+		machine.insertMoney(PRICE);
+		assertEquals(machine.getTotal(), total );
+		machine.printTicket();
+		assertEquals(total+PRICE,machine.getTotal(), "Le total ne se met pas a jour");
+	}
 
-	
 }
