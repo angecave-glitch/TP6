@@ -90,4 +90,18 @@ void dontPrintIfInsufficient() {
 		assertEquals(0,machine.getBalance());
 	}
 
+@Test
+	// S9 : On ne peut pas insérer un montant négatif
+	void insertNegativeAmountThrowsException() {
+		assertThrows(IllegalArgumentException.class, () -> machine.insertMoney(-10), "L'insertion d'un montant négatif devrait lever une exception");
+	}
+
+	@Test
+	// S10 : On ne peut pas créer de machine qui délivre des tickets dont le prix est négatif
+	void createMachineWithNegativePriceThrowsException() {
+		assertThrows(IllegalArgumentException.class, () -> new TicketMachine(-50), "La création d'une machine avec un prix négatif devrait lever une exception");
+	}
+
+
+
 }

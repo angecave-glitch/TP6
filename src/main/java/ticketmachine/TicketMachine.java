@@ -19,10 +19,11 @@ public class TicketMachine {
     /**
      * Create a machine that issues tickets of the given price.
      *
-     * @param ticketCost the price of a ticket, >=0
+     * @param ticketCost the price of a ticket, >0
      */
     public TicketMachine(int ticketCost) {
-        // Test de validité du paramètre
+
+        // S10 : Vérifier que le prix du ticket est positif
         if (ticketCost <= 0) {
             throw new IllegalArgumentException("Ticket price must be positive");
         }
@@ -63,6 +64,12 @@ public class TicketMachine {
      * @throws IllegalArgumentException if amount is not positive
      */
     public void insertMoney(int amount) {
+
+        // S9 : Vérifier que le montant inséré est positif
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Le montant doit être positif");
+        }
+
         balance = balance + amount;
     }
 
